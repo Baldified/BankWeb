@@ -1,0 +1,59 @@
+<html>
+    <head>
+        <title>Login</title>
+        <link rel="stylesheet" href="css/login.css">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="scripts/login.js" defer></script>
+
+    </head>
+    <body>
+        <div class="wrapper">
+            <header>
+                <h1>DBBank</h1>
+                    <nav>
+                        <ul>
+                            <li><a href="">Home</a></li>
+                            <li><a href="">Banking</a></li>
+                            <li><a href="">About</a></li>
+                            <li><a href="">Services</a></li>
+                            <li><a href="">Contact</a></li>
+                            
+                        </ul>
+                    </nav>
+            </header>
+            <div id="container">
+                <!-- <form action="login.php" method="POST"> -->
+                    <h2>Login</h2>
+                    <label for="cc">Client Card</label>
+                    <br>
+                    <input type="text" name="cc" id="cc" placeholder=" e.g. 1111" required>
+                    <br>
+                    <label for="username">Username</label>
+                    <br>
+                    <input type="text" name="username" id="username" placeholder=" Enter username" required>
+                    <br>
+                    <label for="password">Password</label>
+                    <br>
+                    <input type="password" name="password" id="password" placeholder=" Enter password" required>
+                    <br>
+                    <a href="">Forgot Password?</a>
+                    <br>
+                    <button type="submit" onclick="allValidations()">Login</button>
+                <!-- </form> -->
+                    <div id="message">
+                        
+                    </div>
+            </div>
+            <footer>
+                <table>
+                    <tr>
+                        <td><a href="">Security & Privacy</a></td>
+                        <td><a href="">Terms & Condition</a></td>
+                        <td><a href="">Accessibility</a></td>
+                        <td><a href="">Contact Us</a></td>
+                    </tr>
+                </table>
+            </footer>
+        </div>
+    </body>
+</html>

@@ -81,6 +81,7 @@ function loadAccounts() {
         if(this.status == 200) {
             try {
                 var data = JSON.parse(xhttp.responseText);
+                var container = document.querySelector("#container");
 
                 var uid = getUserID();
                 var username = getUsername();
@@ -91,8 +92,8 @@ function loadAccounts() {
                 else {
                     var label = document.createElement("label");
                     label.setAttribute("style", "red");
-                    container.appendChild(label)
                     label.innerHTML = "error: no accounts found"
+                    container.appendChild(label)
                 }
             }
             catch (error) {
@@ -130,5 +131,9 @@ function getBalance(bankid) {
 }
 
 $(document).on("click", "#bankAccounts p", function() {
+    var accounttype = this.textContent.split(' ')[0];
+    var bankid = this.lastChild.textContent.trim();
+    document.cookie = "account_type=" + encodeURIComponent(accounttype) + "; path=/";
+    document.cookie = "bank_account_id=" + encodeURIComponent(bankid) + "; path=/";
     window.location.href = "accountdetails.html";
 });

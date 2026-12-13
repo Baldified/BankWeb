@@ -17,20 +17,38 @@
                 <h1>DBBank</h1>
                 <nav>
                     <ul>
-                        <li><a href="profile.html">Accounts</a></li>
-                        <li><a href="transactions.html">Transactions</a></li>
+                        <li><a href="profile.html" onclick="wipeBankID();">Accounts</a></li>
+                        <li><a href=>Transactions</a></li>
+                        <li><a href=>Transfers</a></li>
                     </ul>
                 </nav>
                 <div id="profile">
                     <img src="images/pfp.png" alt="pfp">
                     <label for="username" id="usernameLabel"></label>
-                    
                 </div>
             </header>
             <div id="container">
-                <div>
-                    <label>My Accounts</label>
-                    <a href="profile.html">Return to Accounts</a>
+                <a href="profile.html" onclick="wipeBankID();">Return to Accounts</a>
+
+                <div id="BankInfo">
+
+                </div>
+                <div id="tableContainer">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">Currency</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

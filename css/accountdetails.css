@@ -72,7 +72,7 @@ nav a:hover {
 #container {
     display: block;
     width: 100%;
-    max-width: 50%;
+    max-width: 60%;
     margin: auto;
     padding: 32px;
     background-color: #ffffff;
@@ -117,23 +117,60 @@ nav a:hover {
 }
 
 
-#bankAccounts {
+#bankAccount {
     display: flex;
     justify-content: space-between;
     padding: 15px;
     border: 1px solid black;
 }
 
-#bankAccounts p { 
+#bankAccount p { 
     font-size: 20px;
 }
 
-#bankAccounts p:hover { 
+#bankAccount p:hover { 
     color: #f7b500;
     cursor: pointer;
 }
 
-#bankAccounts label {
-    font-size: 20px;
+#bankAccount label {
+    font-size: 25px;
 }
 
+#container table {
+    margin-top: 15px;
+    width: 100%;
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+#container tbody {
+    text-align: center;
+}
+
+#tableContainer {
+    width: 100%;
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+#tableContainer table {
+    width: 100%;
+    background-color: rgb(231, 231, 231);
+    border-collapse: collapse;
+}
+
+#tableContainer thead th {
+    position: sticky;
+    font-size: 25px;
+    top: 0;
+    background-color: rgb(204, 204, 204);
+    z-index: 1;
+}
+
+#tableContainer tbody td {
+    padding: 5px;
+    font-size: 20px;
+}

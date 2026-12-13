@@ -267,7 +267,6 @@
       "description": "Monthly salary deposit",
       "amount": 3200.00,
       "currency": "CAD"
-      "account_balance": 8200.00
     },
     {
       "transaction_id": "TXN2002",

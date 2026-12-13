@@ -1,4 +1,4 @@
-var user_id = ""
+var user_id = "";
 
 document.querySelector("#loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
@@ -49,16 +49,16 @@ function usernameValidation(data) {
 
     var isMatch = myRegex.test(Iusername.value) && data.username === Iusername.value;
 
-    if(isMatch) {
-        Lusername.setAttribute("class", "green");
-        Lusername.innerHTML = "Valid username<br>";
-        Iusername.setAttribute("class", "valid");
-    }
-    else {
-        Lusername.setAttribute("class", "red");
-        Lusername.innerHTML = "Invalid username<br>";
-        Iusername.setAttribute("class", "invalid");
-    }
+    // if(isMatch) {
+    //     Lusername.setAttribute("class", "green");
+    //     Lusername.innerHTML = "Valid username<br>";
+    //     Iusername.setAttribute("class", "valid");
+    // }
+    // else {
+    //     Lusername.setAttribute("class", "red");
+    //     Lusername.innerHTML = "Invalid username<br>";
+    //     Iusername.setAttribute("class", "invalid");
+    // }
     return isMatch;
 }
 
@@ -69,16 +69,16 @@ function passwordValidation(data) {
 
     var isMatch = myRegex.test(Ipassword.value) && data.password === Ipassword.value;
 
-    if(isMatch) {
-        Lpassword.setAttribute("class", "green");
-        Lpassword.innerHTML = "Valid password<br>";
-        Ipassword.setAttribute("class", "valid");
-    }
-    else {
-        Lpassword.setAttribute("class", "red");
-        Lpassword.innerHTML = "Invalid password<br>";
-        Ipassword.setAttribute("class", "invalid");
-    }
+    // if(isMatch) {
+    //     Lpassword.setAttribute("class", "green");
+    //     Lpassword.innerHTML = "Valid password<br>";
+    //     Ipassword.setAttribute("class", "valid");
+    // }
+    // else {
+    //     Lpassword.setAttribute("class", "red");
+    //     Lpassword.innerHTML = "Invalid password<br>";
+    //     Ipassword.setAttribute("class", "invalid");
+    // }
     return isMatch;
 }
 
@@ -101,8 +101,12 @@ function validateInfo() {
                 if (validID && validUsername && validPassword) {
                     Linfo.setAttribute("class", "green");
                     Linfo.innerHTML = "Login successful";
+                    saveUserID();
+                    saveUsername();
+                    savePassword();
                     
                     window.location.href = "profile.html";
+                    console.log(document.cookie)
                 }
                 else {
                     Linfo.setAttribute("class", "red");
@@ -142,4 +146,73 @@ function togglePasswordVisibility(inputId, button) {
         passwordInput.type = "password";
         button.innerHTML = "Show";
     }
+}
+
+
+// COOKIES
+$(document).ready(function() {
+    var Iuid = document.querySelector("input#cc");
+    var Iusername = document.querySelector("input#username");
+    // var Ipassword = document.querySelector("input#password");
+
+    var uid = getUserID();
+    var username = getUsername();
+    // var password = getPassword();
+
+    if (uid !== "") {
+        Iuid.value = uid;
+    }
+
+    if (username !== "") {
+        Iusername.value = username;
+    }
+
+    // if(password !== "") {
+    //     Ipassword.value = password;
+    // }
+});
+
+function saveUserID() {
+    var Iuid = document.querySelector("input#cc");
+
+    document.cookie = "user_id=" + encodeURIComponent(Iuid.value) + "; path=/";
+    console.log(document.cookie);
+}
+
+function getUserID() {
+    var cookie = document.cookie
+        .split("; ")
+        .find(row => row.startsWith("user_id="));
+
+    return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
+}
+
+function saveUsername() {
+    var Iusername = document.querySelector("input#username");
+
+    document.cookie = "username=" + encodeURIComponent(Iusername.value) + "; path=/";
+    console.log(document.cookie);
+}
+
+function getUsername() {
+    var cookie = document.cookie
+        .split("; ")
+        .find(row => row.startsWith("username="));
+
+    return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
+}
+
+function savePassword() {
+    var Ipassword = document.querySelector("input#password");
+
+    document.cookie = "password=" + encodeURIComponent(Ipassword.value) + "; path=/";
+    console.log(document.cookie);
+}
+
+function getPassword() {
+    var cookie = document.cookie
+        .split("; ")
+        .find(row => row.startsWith("password="));
+
+    return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
 }

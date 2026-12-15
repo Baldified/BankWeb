@@ -1,0 +1,218 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background-color: #dddddd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+header h1 {
+    font-size: 45px;
+}
+
+header label {
+    color: #333;
+    font-size: x-large;
+    font-weight: 600;
+}
+
+#profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+    font-size: x-large;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #f7b500;
+}
+
+/* Main Container */
+
+#container {
+    width: 90%;
+    max-width: 450px;
+    margin: auto;
+    padding: 32px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#container h2 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+#container h3 {
+    margin-bottom: 12px;
+}
+
+/* Transfer Form */
+
+#container label {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+#container input,
+#container select {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 16px;
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+#container input:focus,
+#container select:focus {
+    outline: 2px solid #f7b500;
+}
+
+/* Buttons */
+
+#container button {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 16px;
+    background-color: #f7b500;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#container button:hover {
+    background-color: #dda000;
+}
+
+/* Confirmation Page */
+
+#container section {
+    margin: 16px 0;
+}
+
+#container section p {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+#container section span {
+    font-weight: bold;
+}
+
+#container hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 16px 0;
+}
+
+#confirmationCode {
+    background-color: #f4f6f9;
+    padding: 16px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 28px !important;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+/* Navigation Links */
+
+#container a {
+    display: block;
+    text-align: center;
+    color: #555;
+    margin-top: 12px;
+}
+
+#container a:hover {
+    color: #a87900;
+}
+
+/* Validation Messages */
+
+#message {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.green {
+    color: green;
+}
+
+.red {
+    color: red;
+}
+
+#container .valid {
+    border: 2px solid green;
+}
+
+#container .invalid {
+    border: 2px solid red;
+}
+
+/* Footer */
+
+footer {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding: 16px;
+    background-color: #ccc;
+}
+
+footer a {
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+

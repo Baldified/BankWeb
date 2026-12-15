@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBBank - Transfer Confirmation</title>
+    <link rel="stylesheet" href="css/transactions.css">
+    <script src="scripts/transfer_confirmation.js" defer></script>
+</head>
+<body>
+    <div class="wrapper">
+
+        <header>
+            <h1>DBBank</h1>
+            <nav>
+                <ul>
+                    <li><a href="profile.html">Accounts</a></li>
+                    <li><a href="transactions.html">Transactions</a></li>
+                    <li><a href="transactions.html#transferForm">Transfers</a></li>
+                    <li><a href="login.html">Logout</a></li>
+                </ul>
+            </nav>
+            <div id="profile">
+                <img src="images/pfp.png" alt="pfp">
+                <label for="username" id="usernameLabel"></label>
+            </div>
+        </header>
+
+        <main id="container">
+
+            <h2>Transfer Confirmation</h2>
+
+            <p id="message"></p>
+
+            <section>
+                <h3>Account From</h3>
+
+                <p>Account Number: <span id="fromNumber"></span></p>
+                <p>Account Type: <span id="fromType"></span></p>
+                <p>New Balance: <span id="fromBalance"></span></p>
+            </section>
+
+            <hr>
+
+            <section>
+                <h3>Account To</h3>
+
+                <p>Account Number: <span id="toNumber"></span></p>
+                <p>Account Type: <span id="toType"></span></p>
+                <p>New Balance: <span id="toBalance"></span></p>
+            </section>
+
+            <hr>
+
+            <section>
+                <p>Amount Transferred: <span id="transferAmount"></span></p>
+
+                <h3>Confirmation Code</h3>
+                <p id="confirmationCode"></p>
+            </section>
+
+            <a href="profile.html">Return to Profile</a>
+
+            <a href="transactions.html">Make Another Transfer</a>
+
+        </main>
+
+        <footer>
+            <a href="#">Security &amp; Privacy</a>
+            <a href="#">Terms &amp; Conditions</a>
+            <a href="#">Accessibility</a>
+            <a href="#">Contact Us</a>
+        </footer>
+
+    </div>
+</body>
+</html>

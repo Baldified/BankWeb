@@ -18,8 +18,12 @@
                 <nav>
                     <ul>
                         <li><a href="profile.html" onclick="wipeBankID();">Accounts</a></li>
+<<<<<<< HEAD
                         <li><a href="transactions.html">Transactions</a></li>
                         <li><a href="transactions.html#transferForm">Transfers</a></li>
+=======
+                        <li><a href=>Transfers</a></li>
+>>>>>>> 97a9b771dfe9d32ccae8268fc652e7a9b32c7cb2
                     </ul>
                 </nav>
                 <div id="profile">
@@ -33,16 +37,30 @@
                 <div id="BankInfo">
 
                 </div>
+
+                <div id="filter">
+                    <label>Filter Transactions:</label>
+                    <div>
+                        <label for="startDateInput">Start Date</label>
+                        <input type="date" id="startDateInput">
+                    </div>
+                    <div>
+                        <label for="endDateInput">End Date</label>
+                        <input type="date" id="endDateInput">
+                    </div>
+                    <button type="button" id="filterButton">Apply Filter</button>
+                    <button type="button" id="clearFilterButton">Clear Filter</button>
+                </div>
+
                 <div id="tableContainer">
                     <table>
                         <thead>
                         <tr>
-                            <th scope="col">#</th>
                             <th scope="col">Date</th>
                             <th scope="col">Type</th>
                             <th scope="col">Description</th>
                             <th scope="col">Amount</th>
-                            <th scope="col">Currency</th>
+                            <th scope="col">Balance</th>
                         </tr>
                         </thead>
                         <tbody>

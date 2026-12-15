@@ -1,4 +1,6 @@
 console.log(document.cookie);
+var allTransactions = [];
+var openingBalance = 0;
 
 $(document).ready(function() {
     if(!verifyToken()) {
@@ -10,6 +12,24 @@ $(document).ready(function() {
     Lusername.innerHTML = getUsername();
     loadBankAccount();
     loadTransactions();
+
+    document.querySelector("#filterButton").addEventListener("click", function() {
+        var startDate = document.querySelector("#startDateInput").value;
+        var endDate = document.querySelector("#endDateInput").value;
+
+        if(startDate && endDate && startDate > endDate) {
+            alert("Start date cannot be later than end date.");
+            return;
+        }
+        displayTransactions();
+    });
+
+    document.querySelector("#clearFilterButton").addEventListener("click", function() {
+        document.querySelector("#startDateInput").value = "";
+        document.querySelector("#endDateInput").value = "";
+
+        displayTransactions();
+    });
 });
 
 function verifyToken() {
@@ -64,18 +84,34 @@ function getBankAccount(data) {
     var type = getAccountType();
     var id = data.bank_account_id;
     var currency = data.currency;
-    var balance = data.opening_balance;
-    
-    var account = document.createElement("div")
-    account.setAttribute("id", "bankAccount")
-    var accountInfo = document.createElement("p")
-    var accountCurrency = document.createElement("label")
+    var balance = calculateBalance(data);
+
+    var account = document.createElement("div");
+    account.setAttribute("id", "bankAccount");
+    var accountInfo = document.createElement("p");
+    var accountCurrency = document.createElement("label");
 
     accountInfo.innerHTML = type + " Account<br>" + id;
-    accountCurrency.innerHTML = "$" + balance + " (" + currency + ")";
+    accountCurrency.innerHTML = "$" + balance.toFixed(2) + " (" + currency + ")";
+
     account.appendChild(accountInfo);
     account.appendChild(accountCurrency);
     container.appendChild(account);
+}
+
+function calculateBalance(data) {
+    var transactions = data.transactions;
+    var balance = Number(data.opening_balance);
+
+    for(let i = 0; i < transactions.length; i++) {
+        if(transactions[i].transaction_type == "deposit")
+            balance += Number(transactions[i].amount);
+
+        if(transactions[i].transaction_type == "withdrawal")
+            balance -= Number(transactions[i].amount);
+    }
+
+    return balance;
 }
 
 function loadBankAccount() {
@@ -92,6 +128,7 @@ function loadBankAccount() {
 
                 if(data.user_id == getUserID() && data.bank_account_id == getBankID()) {
                     getBankAccount(data);
+                    currentBal = Number(data.opening_balance);
                 }
                 else {
                     var label = document.createElement("label");
@@ -122,17 +159,18 @@ function loadTransactions() {
         if(this.status == 200) {
             try {
                 var data = JSON.parse(xhttp.responseText);
-                var tableBody = document.querySelector("tbody");
 
                 if(data.user_id == getUserID() &&
                    data.bank_account_id == getBankID()) {
-                    var transactions = data.transactions.slice(-20).reverse();
+                    allTransactions = data.transactions;
 
-                    for(let i = 0; i < transactions.length; i++)
-                        tableBody.appendChild(generateRow(transactions[i], i));
+                    openingBalance = Number(data.opening_balance);
+
+                    displayTransactions();
                 }
-                else
+                else {
                     console.error("Invalid account information");
+                }
             }
             catch(error) {
                 console.error("Unable to find transactions:", error);
@@ -145,31 +183,83 @@ function loadTransactions() {
     xhttp.send();
 }
 
-function generateRow(data, index) {
+function displayTransactions() {
+    var tableBody = document.querySelector("tbody");
+    tableBody.innerHTML = "";
+    var balance = 0;
+    balance = Number(openingBalance);
+    var transactionsWithBalance = [];
+
+    for(let i = 0; i < allTransactions.length; i++) {
+        if(allTransactions[i].transaction_type == "deposit")
+            balance += Number(allTransactions[i].amount);
+        if(allTransactions[i].transaction_type == "withdrawal")
+            balance -= Number(allTransactions[i].amount);
+
+        transactionsWithBalance.push({
+            transaction: allTransactions[i],
+            balance: balance
+        });
+    }
+
+    var startDate = document.querySelector("#startDateInput").value;
+    var endDate = document.querySelector("#endDateInput").value;
+    var filteredTransactions = transactionsWithBalance;
+
+    if(startDate || endDate) {
+        filteredTransactions = transactionsWithBalance.filter(function(item) {
+            var date = item.transaction.transaction_date;
+            return (!startDate || date >= startDate) && (!endDate || date <= endDate);
+        });
+
+    }
+    else
+        filteredTransactions = transactionsWithBalance.slice(-20);
+    
+    filteredTransactions.reverse();
+
+    for(let i = 0; i < filteredTransactions.length; i++) {
+
+        tableBody.appendChild(
+            generateRow(filteredTransactions[i].transaction, filteredTransactions[i].balance)
+        );
+    }
+
+    if(filteredTransactions.length == 0) {
+        var row = document.createElement("tr");
+        var cell = document.createElement("td");
+
+        cell.colSpan = 5;
+        cell.textContent = "No transactions found for this date range.";
+
+        row.appendChild(cell);
+        tableBody.appendChild(row);
+    }
+}
+
+function generateRow(data, balance) {
     var row = document.createElement("tr");
 
     row.setAttribute("id", data.transaction_id);
 
-    var number = document.createElement("td");
     var date = document.createElement("td");
     var type = document.createElement("td");
     var description = document.createElement("td");
     var amount = document.createElement("td");
-    var currency = document.createElement("td");
+    var bal = document.createElement("td");
 
-    number.textContent = index + 1;
     date.textContent = data.transaction_date;
     type.textContent = data.transaction_type;
     description.textContent = data.description;
-    amount.textContent = '$' + data.amount;
-    currency.textContent = data.currency;
 
-    row.appendChild(number);
+    amount.textContent = "$" + Number(data.amount).toFixed(2);
+    bal.textContent = "$" + balance.toFixed(2);
+
     row.appendChild(date);
     row.appendChild(type);
     row.appendChild(description);
     row.appendChild(amount);
-    row.appendChild(currency);
+    row.appendChild(bal);
 
     return row;
 }

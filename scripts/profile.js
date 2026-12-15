@@ -41,14 +41,6 @@ function getUsername() {
     return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
 }
 
-function getPassword() {
-    var cookie = document.cookie
-        .split("; ")
-        .find(row => row.startsWith("password="));
-
-    return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
-}
-
 function getBankAccounts(data) {
     var container = document.querySelector("#container");
 
@@ -64,7 +56,7 @@ function getBankAccounts(data) {
         var accountCurrency = document.createElement("label")
 
         accountInfo.innerHTML = type + " Account<br>" + id;
-        accountCurrency.innerHTML = "$" + balance + " (" + currency + ")";
+        accountCurrency.innerHTML = "$" + balance.toFixed(2) + " (" + currency + ")";
         account.appendChild(accountInfo);
         account.appendChild(accountCurrency);
         container.appendChild(account);
@@ -120,7 +112,15 @@ function getBalance(bankid) {
         var data = JSON.parse(xhttp.responseText);
 
         if(data.user_id == getUserID() && data.bank_account_id == bankid) {
+            transacts = data.transactions;
+
             balance = Number(data.opening_balance);
+            for(let i = 0; i < transacts.length; i++) {
+                if(transacts[i].transaction_type == "deposit")
+                    balance += transacts[i].amount;
+                if(transacts[i].transaction_type == "withdrawal")
+                    balance -= transacts[i].amount;
+            }
         }
     }
     else {

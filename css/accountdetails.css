@@ -174,3 +174,36 @@ nav a:hover {
     padding: 5px;
     font-size: 20px;
 }
+
+#filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+#filter div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#filter label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#filter input {
+    width: 180px;
+    height: 35px;
+    margin-bottom: 0;
+}
+
+#filter button {
+    width: 120px;
+    height: 35px;
+    margin-bottom: 0;
+}

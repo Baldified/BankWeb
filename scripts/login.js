@@ -103,7 +103,6 @@ function validateInfo() {
                     Linfo.innerHTML = "Login successful";
                     saveUserID();
                     saveUsername();
-                    savePassword();
                     
                     window.location.href = "profile.html";
                     console.log(document.cookie)
@@ -198,21 +197,6 @@ function getUsername() {
     var cookie = document.cookie
         .split("; ")
         .find(row => row.startsWith("username="));
-
-    return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
-}
-
-function savePassword() {
-    var Ipassword = document.querySelector("input#password");
-
-    document.cookie = "password=" + encodeURIComponent(Ipassword.value) + "; path=/";
-    console.log(document.cookie);
-}
-
-function getPassword() {
-    var cookie = document.cookie
-        .split("; ")
-        .find(row => row.startsWith("password="));
 
     return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
 }

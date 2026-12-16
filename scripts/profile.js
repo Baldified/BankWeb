@@ -1,7 +1,7 @@
 console.log(document.cookie);
 
-$(document).ready(function() {
-    if(!verifyToken()) {
+$(document).ready(function () {
+    if (!verifyToken()) {
         window.location.href = "login.html";
         return;
     }
@@ -44,12 +44,12 @@ function getUsername() {
 function getBankAccounts(data) {
     var container = document.querySelector("#container");
 
-    for(let i = 0; i < data.bank_accounts.length; i++) {
+    for (let i = 0; i < data.bank_accounts.length; i++) {
         var type = data.bank_accounts[i].account_type;
         var id = data.bank_accounts[i].bank_account_id;
         var currency = data.bank_accounts[i].currency;
         var balance = getBalance(id);
-        
+
         var account = document.createElement("div")
         account.setAttribute("id", "bankAccounts")
         var accountInfo = document.createElement("p")
@@ -69,8 +69,8 @@ function loadAccounts() {
     const xhttp = new XMLHttpRequest();
     xhttp.open("GET", path, true);
 
-    xhttp.onload = function() {
-        if(this.status == 200) {
+    xhttp.onload = function () {
+        if (this.status == 200) {
             try {
                 var data = JSON.parse(xhttp.responseText);
                 var container = document.querySelector("#container");
@@ -78,7 +78,7 @@ function loadAccounts() {
                 var uid = getUserID();
                 var username = getUsername();
 
-                if(data.user_id == uid && data.username == username) {
+                if (data.user_id == uid && data.username == username) {
                     getBankAccounts(data);
                 }
                 else {
@@ -108,17 +108,20 @@ function getBalance(bankid) {
     xhttp.open("GET", path, false);
     xhttp.send();
 
-    if(xhttp.status == 200) {
+    if (xhttp.status == 200) {
         var data = JSON.parse(xhttp.responseText);
+        var saved = sessionStorage.getItem("account_" + getUserID() + "_" + bankid);
 
-        if(data.user_id == getUserID() && data.bank_account_id == bankid) {
+        if (saved)
+            data = JSON.parse(saved);
+        if (data.user_id == getUserID() && data.bank_account_id == bankid) {
             transacts = data.transactions;
 
             balance = Number(data.opening_balance);
-            for(let i = 0; i < transacts.length; i++) {
-                if(transacts[i].transaction_type == "deposit")
+            for (let i = 0; i < transacts.length; i++) {
+                if (transacts[i].transaction_type == "deposit")
                     balance += transacts[i].amount;
-                if(transacts[i].transaction_type == "withdrawal")
+                if (transacts[i].transaction_type == "withdrawal")
                     balance -= transacts[i].amount;
             }
         }
@@ -130,7 +133,7 @@ function getBalance(bankid) {
     return balance;
 }
 
-$(document).on("click", "#bankAccounts p", function() {
+$(document).on("click", "#bankAccounts p", function () {
     var accounttype = this.textContent.split(' ')[0];
     var bankid = this.lastChild.textContent.trim();
     document.cookie = "account_type=" + encodeURIComponent(accounttype) + "; path=/";

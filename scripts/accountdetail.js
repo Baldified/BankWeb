@@ -2,8 +2,8 @@ console.log(document.cookie);
 var allTransactions = [];
 var openingBalance = 0;
 
-$(document).ready(function() {
-    if(!verifyToken()) {
+$(document).ready(function () {
+    if (!verifyToken()) {
         window.location.href = "login.html";
         return;
     }
@@ -13,18 +13,18 @@ $(document).ready(function() {
     loadBankAccount();
     loadTransactions();
 
-    document.querySelector("#filterButton").addEventListener("click", function() {
+    document.querySelector("#filterButton").addEventListener("click", function () {
         var startDate = document.querySelector("#startDateInput").value;
         var endDate = document.querySelector("#endDateInput").value;
 
-        if(startDate && endDate && startDate > endDate) {
+        if (startDate && endDate && startDate > endDate) {
             alert("Start date cannot be later than end date.");
             return;
         }
         displayTransactions();
     });
 
-    document.querySelector("#clearFilterButton").addEventListener("click", function() {
+    document.querySelector("#clearFilterButton").addEventListener("click", function () {
         document.querySelector("#startDateInput").value = "";
         document.querySelector("#endDateInput").value = "";
 
@@ -103,11 +103,11 @@ function calculateBalance(data) {
     var transactions = data.transactions;
     var balance = Number(data.opening_balance);
 
-    for(let i = 0; i < transactions.length; i++) {
-        if(transactions[i].transaction_type == "deposit")
+    for (let i = 0; i < transactions.length; i++) {
+        if (transactions[i].transaction_type == "deposit")
             balance += Number(transactions[i].amount);
 
-        if(transactions[i].transaction_type == "withdrawal")
+        if (transactions[i].transaction_type == "withdrawal")
             balance -= Number(transactions[i].amount);
     }
 
@@ -120,13 +120,17 @@ function loadBankAccount() {
     const xhttp = new XMLHttpRequest();
     xhttp.open("GET", path, true);
 
-    xhttp.onload = function() {
-        if(this.status == 200) {
+    xhttp.onload = function () {
+        if (this.status == 200) {
             try {
                 var data = JSON.parse(xhttp.responseText);
+                var saved = sessionStorage.getItem("account_" + getUserID() + "_" + getBankID());
+
+                if (saved)
+                    data = JSON.parse(saved);
                 var container = document.querySelector("#container");
 
-                if(data.user_id == getUserID() && data.bank_account_id == getBankID()) {
+                if (data.user_id == getUserID() && data.bank_account_id == getBankID()) {
                     getBankAccount(data);
                     currentBal = Number(data.opening_balance);
                 }
@@ -155,13 +159,13 @@ function loadTransactions() {
     const xhttp = new XMLHttpRequest();
     xhttp.open("GET", path, true);
 
-    xhttp.onload = function() {
-        if(this.status == 200) {
+    xhttp.onload = function () {
+        if (this.status == 200) {
             try {
                 var data = JSON.parse(xhttp.responseText);
 
-                if(data.user_id == getUserID() &&
-                   data.bank_account_id == getBankID()) {
+                if (data.user_id == getUserID() &&
+                    data.bank_account_id == getBankID()) {
                     allTransactions = data.transactions;
 
                     openingBalance = Number(data.opening_balance);
@@ -172,7 +176,7 @@ function loadTransactions() {
                     console.error("Invalid account information");
                 }
             }
-            catch(error) {
+            catch (error) {
                 console.error("Unable to find transactions:", error);
             }
         }
@@ -190,10 +194,10 @@ function displayTransactions() {
     balance = Number(openingBalance);
     var transactionsWithBalance = [];
 
-    for(let i = 0; i < allTransactions.length; i++) {
-        if(allTransactions[i].transaction_type == "deposit")
+    for (let i = 0; i < allTransactions.length; i++) {
+        if (allTransactions[i].transaction_type == "deposit")
             balance += Number(allTransactions[i].amount);
-        if(allTransactions[i].transaction_type == "withdrawal")
+        if (allTransactions[i].transaction_type == "withdrawal")
             balance -= Number(allTransactions[i].amount);
 
         transactionsWithBalance.push({
@@ -206,8 +210,8 @@ function displayTransactions() {
     var endDate = document.querySelector("#endDateInput").value;
     var filteredTransactions = transactionsWithBalance;
 
-    if(startDate || endDate) {
-        filteredTransactions = transactionsWithBalance.filter(function(item) {
+    if (startDate || endDate) {
+        filteredTransactions = transactionsWithBalance.filter(function (item) {
             var date = item.transaction.transaction_date;
             return (!startDate || date >= startDate) && (!endDate || date <= endDate);
         });
@@ -215,17 +219,17 @@ function displayTransactions() {
     }
     else
         filteredTransactions = transactionsWithBalance.slice(-20);
-    
+
     filteredTransactions.reverse();
 
-    for(let i = 0; i < filteredTransactions.length; i++) {
+    for (let i = 0; i < filteredTransactions.length; i++) {
 
         tableBody.appendChild(
             generateRow(filteredTransactions[i].transaction, filteredTransactions[i].balance)
         );
     }
 
-    if(filteredTransactions.length == 0) {
+    if (filteredTransactions.length == 0) {
         var row = document.createElement("tr");
         var cell = document.createElement("td");
 
